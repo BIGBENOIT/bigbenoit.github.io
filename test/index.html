@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Test téléchargement ZIP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobre, une seule action, comme une fiche de test
+   IDEA: l'étiquette d'un colis : le fichier, son poids, son contenu, un bouton
+   PICTURE: la fiche du ZIP en grand, bouton orange, état du test juste dessous
+   COLOUR and TYPE: aluminium #e9eaec, noir, orange #ff4f00 ; nuit #141517 ; Geist 500 + Geist
+   LAYOUT: titre modeste, fiche centrale, diagnostic en deux lignes, consignes au testeur */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#ecedef);--card:light-dark(#fff,#1c1e21);
+--line:light-dark(#cdd0d5,#2e3136);--mute:light-dark(#575c64,#9ea4ac);--acc:#ff4f00;--accInk:light-dark(#b83800,#ff7a3d);--soft:light-dark(#f6f6f7,#232529);
+--ok:light-dark(#1d6b2f,#6fd18a);--ko:light-dark(#a52a1a,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:820px;margin:0 auto}
+h1{font-weight:500;font-size:clamp(32px,5vw,44px);line-height:1.05;margin:0 0 10px;letter-spacing:-.02em;text-wrap:balance}
+.lede{margin:0;color:var(--mute);font-size:17px;max-width:60ch}
+.file{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:96px minmax(0,1fr);gap:24px;align-items:start}
+.glyph{width:96px;height:120px}
+.name{margin:0;font-size:20px;font-weight:600;overflow-wrap:anywhere}
+.meta{margin:4px 0 14px;color:var(--mute);font-size:15px}
+.meta span{white-space:nowrap}
+.tree{margin:0 0 20px;padding:12px 14px;background:var(--soft);border-radius:10px;font:14px/1.7 "Geist Mono",ui-monospace,Consolas,monospace;list-style:none}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{min-height:48px;padding:0 22px;border-radius:10px;font:inherit;font-size:16px;font-weight:500;cursor:pointer;border:1px solid var(--acc);background:var(--acc);color:#111214;display:inline-flex;align-items:center;gap:10px}
+.btn svg{width:20px;height:20px}
+.btn:hover{filter:brightness(1.06)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.alt{color:var(--accInk);font-size:15px}
+.status{margin:14px 0 0;font-size:15px;min-height:1.55em}
+.diag{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.diag div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.diag dt{font-size:13px;color:var(--mute)}
+.diag dd{margin:2px 0 0;font-weight:500}
+.ok{color:var(--ok)}.ko{color:var(--ko)}
+h2{font-size:18px;font-weight:600;margin:32px 0 10px}
+ol{margin:0;padding-left:20px}ol li{margin-bottom:6px}
+footer{color:var(--mute);font-size:14px;padding-top:0}
+@media(max-width:600px){.file{grid-template-columns:minmax(0,1fr)}.glyph{width:64px;height:80px}}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+  <h1>Test de téléchargement</h1>
+  <p class="lede">Une page publique, un fichier ZIP. Si vous pouvez le télécharger et l'ouvrir, le test est réussi.</p>
+
+  <section class="file" aria-label="Fichier à télécharger">
+    <svg class="glyph" viewBox="0 0 96 120" aria-hidden="true">
+      <path d="M8 4h56l24 24v84a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="var(--soft)" stroke="var(--ink)" stroke-width="2"/>
+      <path d="M64 4v20a4 4 0 0 0 4 4h20" fill="none" stroke="var(--ink)" stroke-width="2"/>
+      <g fill="var(--ink)"><rect x="40" y="8" width="8" height="6"/><rect x="48" y="16" width="8" height="6"/><rect x="40" y="24" width="8" height="6"/><rect x="48" y="32" width="8" height="6"/><rect x="40" y="40" width="8" height="6"/></g>
+      <rect x="38" y="50" width="20" height="18" rx="3" fill="none" stroke="var(--ink)" stroke-width="2"/>
+      <rect x="18" y="84" width="60" height="22" rx="4" fill="var(--acc)"/>
+      <text x="48" y="100" text-anchor="middle" font-family="Geist,sans-serif" font-size="14" font-weight="600" fill="#111214">ZIP</text>
+    </svg>
+    <div>
+      <p class="name">Test_telechargement_Outils_IB.zip</p>
+      <p class="meta"><span>Archive ZIP</span> · <span>660 octets</span> · <span>2 fichiers texte</span></p>
+      <ul class="tree"><li>LISEZMOI.txt</li><li>exemple/fichier_exemple.txt</li></ul>
+      <div class="actions">
+        <button class="btn" id="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Télécharger le ZIP</button>
+        <a class="alt" id="direct" href="fichiers/Test_telechargement_Outils_IB.zip" target="_blank" rel="noopener">Lien direct (méthode de secours)</a>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </div>
+  </section>
+
+  <dl class="diag">
+    <div><dt>Page affichée dans Claude</dt><dd id="d1">vérification…</dd></div>
+    <div><dt>Téléchargement via Claude</dt><dd id="d2">vérification…</dd></div>
+  </dl>
+
+  <h2>Si vous testez pour Benoît</h2>
+  <ol>
+    <li>Ouvrez la page dans une fenêtre de navigation privée.</li>
+    <li>Cliquez sur « Télécharger le ZIP ». Si rien ne se passe, essayez le lien direct.</li>
+    <li>Ouvrez le ZIP, puis LISEZMOI.txt, et renvoyez les trois informations demandées.</li>
+  </ol>
+</div></main>
+<footer class="band"><div class="wrap"><p>Page de test d'Outils IB · 21 décembre 2026.</p></div></footer>
+
+<script>
+{
+const FILE = { name: 'Test_telechargement_Outils_IB.zip', local: 'fichiers/Test_telechargement_Outils_IB.zip', asset: '/_blob/04a108e1a215d038bf57b76336d94732' };
+const host = window.claude && typeof window.claude.use === 'function' ? window.claude : null;
+const st = document.getElementById('status'), d1 = document.getElementById('d1'), d2 = document.getElementById('d2');
+const mark = (el, txt, ok) => { el.textContent = txt; el.className = ok ? 'ok' : 'ko'; };
+const url = host && FILE.asset.startsWith('/_blob/') ? FILE.asset : FILE.local;
+document.getElementById('direct').href = url;
+let dlNs = null;
+if (host) {
+  mark(d1, 'Oui', true);
+  host.use('downloads').then(ns => { dlNs = ns; ns ? mark(d2, 'Disponible', true) : mark(d2, 'Indisponible dans cette vue : utilisez le lien direct', false); })
+    .catch(() => mark(d2, 'Indisponible dans cette vue : utilisez le lien direct', false));
+} else {
+  mark(d1, 'Non (site classique)', true);
+  mark(d2, 'Inutile : lien de téléchargement normal', true);
+}
+document.getElementById('dl').addEventListener('click', async () => {
+  if (!host) {
+    const a = document.createElement('a'); a.href = FILE.local; a.download = FILE.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    st.textContent = 'Téléchargement lancé.'; return;
+  }
+  st.textContent = 'Préparation…';
+  let ns = dlNs;
+  if (!ns) { try { ns = await host.use('downloads'); } catch (e) { ns = null; } }
+  if (!ns) { st.textContent = 'Le téléchargement via Claude n\'est pas disponible ici. Utilisez le lien direct.'; return; }
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw { code: 'http', status: res.status };
+    const blob = await res.blob();
+    await ns.save({ filename: FILE.name, data: blob });
+    st.textContent = 'Téléchargé. Ouvrez le ZIP pour terminer le test.';
+  } catch (e) {
+    const c = e && e.code;
+    st.textContent = c === 'declined' ? 'Téléchargement annulé.'
+      : c === 'rate_limited' ? 'Une confirmation est déjà ouverte.'
+      : c === 'host_unavailable' ? 'Cette application ne peut pas enregistrer de fichier : ouvrez la page dans un navigateur.'
+      : c === 'http' ? 'Fichier inaccessible (erreur ' + e.status + '). Essayez le lien direct.'
+      : 'Échec du téléchargement (' + (c || 'inconnu') + '). Essayez le lien direct.';
+  }
+});
+}
+</script>
+</body>
+</html>
